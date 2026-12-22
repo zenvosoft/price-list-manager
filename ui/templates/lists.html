@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Price lists</h1>{{if can $ "operator"}}<a class="button" href="/lists/new">New price list</a>{{end}}</div>
+<form method="get" class="filters">{{input .D.F "q" "Number or name" "search"}}{{choose .D.F "channel" "Channel" .D.Channels}}{{choose .D.F "kind" "Kind" .D.Kinds}}{{choose .D.F "phase" "State" .D.Phases}}<button type="submit">Filter</button></form>
+{{template "listrows" .D.Rows}}{{pager .D.Pager}}
+{{end}}

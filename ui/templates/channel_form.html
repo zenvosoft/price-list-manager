@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>{{if .D.ID}}Edit channel{{else}}New channel{{end}}</h1>
+{{formerror .D.F}}
+<form method="post">{{csrf $}}
+<section class="card"><h2>Channel</h2><div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=20"}}{{input .D.F "name" "Name" "text" "required" "maxlength=80"}}{{input .D.F "currency" "Currency (three letters)" "text" "required" "maxlength=3"}}{{input .D.F "decimals" "Decimals of a price" "number" "required" "min=0" "max=4"}}{{input .D.F "rate" (printf "%s for one unit of this currency" .D.Currency) "number" "required" "step=any" "min=0"}}{{choose .D.F "parent_id" "Takes missing prices from" .D.Parents}}</div>{{checkbox .D.F "active" "Active"}}<p class="hint">The rate is used for margins and comparisons only. It never changes a price.</p></section>
+<section class="card"><h2>Tax</h2>{{checkbox .D.F "incl_tax" "Prices include tax, for example shelf prices"}}<div class="form-grid">{{input .D.F "tax_standard" "Standard rate in %" "number" "step=any" "min=0" "max=100"}}{{input .D.F "tax_reduced" "Reduced rate in %" "number" "step=any" "min=0" "max=100"}}</div><p class="hint">Enter the rates of the country. The application does not know them.</p></section>
+<section class="card"><h2>Rules</h2><div class="form-grid">{{choose .D.F "rounding" "Rounding of calculated prices" .D.Roundings "required"}}{{input .D.F "floor" "Lowest margin in %" "number" "step=any"}}{{input .D.F "max_change" "Largest change in % (0 = no check)" "number" "step=any" "min=0"}}{{input .D.F "notice_days" "Days of notice for a higher price" "number" "min=0" "max=365"}}</div><p class="hint">A price outside these rules is possible, but the editor must explain it to the approver.</p></section>
+<button type="submit">Save</button> <a class="button ghost" href="{{if .D.ID}}/channels/{{.D.ID}}{{else}}/channels{{end}}">Cancel</a></form>
+{{end}}

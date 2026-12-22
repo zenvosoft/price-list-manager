@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>New price list</h1>
+{{formerror .D.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{choose .D.F "channel_id" "Channel" .D.Channels "required"}}{{choose .D.F "kind" "Kind" .D.Kinds "required"}}{{input .D.F "name" "Name" "text" "required" "maxlength=100" "placeholder=Spring 2027"}}{{input .D.F "from" "First day" "date" "required"}}{{input .D.F "to" "Last day (temporary list only)" "date"}}{{choose .D.F "copy_of" "Copy the prices of" .D.Copies}}</div>{{textarea .D.F "note" "Note"}}
+<p class="hint">A standard list is complete: a product that is not in it has no price in this channel from its first day on, unless a channel above has one. A temporary list needs only the products of the promotion.</p>
+<button type="submit">Create draft</button> <a class="button ghost" href="/lists">Cancel</a></form>
+{{end}}

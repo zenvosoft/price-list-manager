@@ -1,0 +1,5 @@
+{{define "content"}}
+<h1>Settings</h1>
+{{formerror .D}}
+<form method="post" class="card narrow left">{{csrf $}}{{input .D "company" "Company name on published lists" "text" "required" "maxlength=120"}}{{input .D "contact" "Contact on published lists" "text" "maxlength=200"}}{{input .D "currency" "Company currency for costs (three letters)" "text" "required" "maxlength=3"}}{{input .D "spread" "Allowed difference between channels in %" "number" "required" "min=0" "step=any"}}<p class="hint">Changing the currency does not convert costs that are already entered.</p><button type="submit">Save</button></form>
+{{end}}

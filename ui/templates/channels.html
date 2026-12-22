@@ -1,0 +1,4 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head"><h1>Channels</h1>{{if can $ "supervisor"}}<a class="button" href="/channels/new">New channel</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Currency</th><th>Prices</th><th>Takes missing prices from</th><th class="num">Margin floor</th><th class="num">Notice</th><th>Published</th><th>State</th></tr></thead><tbody>{{range $d.List}}<tr><td><a href="/channels/{{.ID}}">{{.Code}}</a></td><td>{{.Name}}</td><td>{{.Currency}}</td><td>{{if .InclTax}}including tax{{else}}excluding tax{{end}}</td><td>{{with index $d.Parents .ParentID}}{{.}}{{else}}–{{end}}</td><td class="num">{{pct .Floor}}</td><td class="num">{{.NoticeDays}} days</td><td>{{if .LinkKey}}yes{{else}}no{{end}}</td><td>{{if .Active}}{{badge "good" "Active"}}{{else}}{{badge "muted" "Not active"}}{{end}}</td></tr>{{else}}<tr><td colspan="9" class="empty">No channels yet.</td></tr>{{end}}</tbody></table></div>
+{{end}}

@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Import products</h1>
+{{formerror .D}}
+<form method="post" class="card" enctype="multipart/form-data">{{csrf $}}<div class="field"><label for="file">CSV file</label><input id="file" name="file" type="file" accept=".csv,.txt,text/csv"></div>{{textarea .D "data" "Or paste the lines"}}
+<p class="hint">The first line names the columns: code, name, category, barcode, pack, tax_class, cost. Only code is needed for a known product. An empty cell keeps the value. The separator is a comma, a semicolon or a tab. Amounts use a decimal point. If one line is wrong, nothing is imported.</p>
+<button type="submit">Import</button> <a class="button ghost" href="/products">Cancel</a></form>
+{{end}}

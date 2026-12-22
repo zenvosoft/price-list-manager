@@ -1,0 +1,6 @@
+{{define "content"}}
+<h1>{{if .D.ID}}Edit product{{else}}New product{{end}}</h1>
+{{formerror .D.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=40"}}{{input .D.F "name" "Name" "text" "required" "maxlength=120"}}{{input .D.F "category" "Category" "text" "maxlength=60"}}{{input .D.F "barcode" "GTIN of the unit" "text" "maxlength=20"}}{{input .D.F "pack" "Units in a case" "number" "required" "min=1"}}{{choose .D.F "tax_class" "Tax" .D.Taxes "required"}}{{input .D.F "cost" (printf "Cost per unit in %s, without tax" .D.Currency) "text" "inputmode=decimal"}}</div>{{checkbox .D.F "active" "Active: can be put on price lists"}}
+<button type="submit">Save</button> <a class="button ghost" href="{{if .D.ID}}/products/{{.D.ID}}{{else}}/products{{end}}">Cancel</a></form>
+{{end}}

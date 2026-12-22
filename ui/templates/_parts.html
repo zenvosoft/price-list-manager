@@ -1,0 +1,13 @@
+{{define "phase"}}{{if eq . "in force"}}{{badge "good" "In force"}}{{else if eq . "planned"}}{{badge "info" "Planned"}}{{else if eq . "submitted"}}{{badge "warn" "Waiting for approval"}}{{else if eq . "draft"}}{{badge "muted" "Draft"}}{{else if eq . "replaced"}}{{badge "muted" "Replaced"}}{{else if eq . "ended"}}{{badge "muted" "Ended"}}{{else}}{{badge "bad" "Withdrawn"}}{{end}}{{end}}
+
+{{define "listrows"}}<div class="table-wrap"><table><thead><tr><th>List</th><th>Name</th><th>Channel</th><th>Kind</th><th>Applies</th><th class="num">Products</th><th>State</th></tr></thead><tbody>{{range .}}<tr><td><a href="/lists/{{.List.ID}}">{{.List.Number}}</a></td><td>{{.List.Name}}</td><td><a href="/channels/{{.Channel.ID}}">{{.Channel.Code}}</a></td><td>{{.List.Kind}}</td><td>{{.List.Period}}</td><td class="num">{{.Products}}</td><td>{{template "phase" .Phase}}</td></tr>{{else}}<tr><td colspan="7" class="empty">No price lists.</td></tr>{{end}}</tbody></table></div>{{end}}
+
+{{define "history"}}
+<details class="card"><summary>History ({{len .}})</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead>
+<tbody>{{range .}}<tr><td>{{datetime .CreatedAt}}</td><td>{{.Actor}}</td><td>{{.Action}}</td><td>{{.Detail}}</td></tr>
+{{else}}<tr><td colspan="4" class="empty">No history.</td></tr>{{end}}</tbody></table></div></details>
+{{end}}
+
+{{define "reason"}}<div class="field"><label for="r-{{.}}">Reason</label><input id="r-{{.}}" name="reason" required maxlength="1000"></div>{{end}}

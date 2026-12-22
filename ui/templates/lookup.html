@@ -1,0 +1,12 @@
+{{define "content"}}
+<h1>Find a price</h1>
+{{formerror .D.F}}
+<form method="get" class="filters">{{choose .D.F "channel" "Channel" .D.Channels "required"}}{{input .D.F "sku" "Product code or GTIN" "text" "required" "autofocus"}}{{input .D.F "day" "Date" "date" "required"}}{{input .D.F "qty" "Quantity" "number" "required" "min=1"}}<button type="submit">Find</button></form>
+{{with .D.A}}<section class="card answer"><h2><a href="/products/{{.Product.ID}}">{{.Product.Label}}</a></h2>
+{{if .Found}}<p class="price">{{.Asked.Price .Line.Price}}</p><p>per unit for {{.Asked.Label}}, {{if .Asked.InclTax}}including{{else}}excluding{{end}} tax, on {{.Day.Text}}. Quantity {{.Qty}}: {{.Total}} in total.</p>
+<p>Source: <a href="/lists/{{.List.ID}}">{{.List.Number}} {{.List.Name}}</a>, {{.List.Period}}{{if gt .Line.MinQty 1}}, price from {{.Line.MinQty}} units{{end}}.{{if can $ "operator"}}{{if .HasCost}} Margin {{pct .Margin}}.{{end}}{{end}}</p>
+{{else}}<p class="price none">No price</p><p>{{.Asked.Label}} has no price for this product on {{.Day.Text}}. Do not take a price from another channel. Ask a price editor.</p>{{end}}
+{{if not .Product.Active}}<p>{{badge "warn" "The product is not active any more"}}</p>{{end}}
+<h2>How the price was found</h2><ol>{{range .Steps}}<li>{{.}}</li>{{end}}</ol></section>{{end}}
+<p class="hint">Search order: temporary lists of the channel, its standard list, then the same in the channel above it. The first list with the product and quantity gives the price, even if another one is lower.</p>
+{{end}}

@@ -1,0 +1,33 @@
+/* Styles specific to the price list manager. */
+input.amount{width:7.5rem!important;text-align:right;font-variant-numeric:tabular-nums;padding:.3rem .5rem}
+.answer .price{font-size:2.8rem;font-weight:700;line-height:1.1;margin:.25rem 0 .5rem;font-variant-numeric:tabular-nums;color:var(--accent)}
+.answer .price.none{color:var(--bad)}
+.answer h2:not(:first-child){margin-top:1.25rem}
+.answer ol,.start{margin:0;padding-left:1.25rem}
+.lead{color:var(--muted);margin:0 0 1rem}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;max-height:420px;overflow:auto}
+.checks .badge{min-width:4.6rem;text-align:center;margin-right:.35rem}
+.notice{padding:.75rem 1rem;border-radius:8px;margin:0 0 1rem;background:var(--warn-bg);color:var(--warn)}
+.notice.bad{background:var(--bad-bg);color:var(--bad)}
+.notice.good{background:var(--good-bg);color:var(--good)}
+.prose{white-space:pre-wrap}
+.secret{overflow-wrap:anywhere}
+.table-wrap.plain{border:0;margin:0}
+tr.now td{background:var(--good-bg);font-weight:600}
+h3{margin:0 0 .5rem;font-size:1rem}
+td small{color:var(--muted)}
+td>div{white-space:nowrap}
+summary{cursor:pointer;font-weight:600}
+details.card>form,details.card>.table-wrap{margin-top:1rem}
+.filters .field input,.filters .field select{max-width:100%}
+@media (max-width:500px){
+.opt{display:none}
+th,td{padding:.5rem}
+input.amount{width:5.5rem!important}
+dl.facts{grid-template-columns:1fr;gap:0}
+dl.facts dd{margin-bottom:.5rem}
+.filters .field,.filters .field input,.filters .field select{width:100%!important}
+.hero{padding:2rem .5rem}
+.hero h1{font-size:1.8rem}
+}
+@media print{details,form,.noprint{display:none}*{print-color-adjust:exact}}

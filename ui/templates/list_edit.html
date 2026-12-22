@@ -1,0 +1,6 @@
+{{define "content"}}
+<h1>Edit {{.D.L.Number}}</h1>
+{{formerror .D.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input .D.F "name" "Name" "text" "required" "maxlength=100"}}{{input .D.F "from" "First day" "date" "required"}}{{if eq .D.L.Kind "temporary"}}{{input .D.F "to" "Last day" "date" "required"}}{{end}}</div>{{textarea .D.F "note" "Note"}}
+<button type="submit">Save</button> <a class="button ghost" href="/lists/{{.D.L.ID}}">Cancel</a></form>
+{{end}}

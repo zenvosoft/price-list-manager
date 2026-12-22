@@ -1,0 +1,7 @@
+{{define "content"}}{{$p := .D.Product}}
+<div class="page-head"><h1>{{$p.Label}} {{if not $p.Active}}{{badge "muted" "Not active"}}{{end}}</h1>{{if can $ "operator"}}<a class="button ghost" href="/products/{{$p.ID}}/edit">Edit</a>{{end}}</div>
+<section class="card"><dl class="facts"><dt>Category</dt><dd>{{if $p.Category}}{{$p.Category}}{{else}}–{{end}}</dd><dt>GTIN</dt><dd>{{if $p.Barcode}}{{$p.Barcode}}{{else}}–{{end}}</dd><dt>Units in a case</dt><dd>{{$p.Pack}}</dd><dt>Tax</dt><dd>{{$p.TaxClass}}</dd>{{if can $ "operator"}}<dt>Cost per unit</dt><dd>{{$p.CostText}} {{.D.Currency}}</dd>{{end}}</dl></section>
+<h2>Prices for one unit over time</h2>
+{{range .D.Channels}}{{$ch := .Channel}}<section class="card"><h3><a href="/lookup?channel={{$ch.ID}}&amp;sku={{$p.Code}}">{{$ch.Label}}</a></h3><div class="table-wrap plain"><table><thead><tr><th>From</th><th>To</th><th class="num">Price</th><th>List</th></tr></thead><tbody>{{range .Spans}}<tr{{if and (le .From $.D.Today) (or (eq .To "") (ge .To $.D.Today))}} class="now"{{end}}><td>{{.From.Text}}</td><td>{{if .To}}{{.To.Text}}{{else}}open{{end}}</td><td class="num">{{if .Found}}{{.Price}}{{else}}no price{{end}}</td><td>{{if .Found}}<a href="/lists/{{.List.ID}}">{{.List.Number}}</a> {{.List.Kind}}{{end}}</td></tr>{{end}}</tbody></table></div></section>{{else}}<p class="empty">No approved price list has this product.</p>{{end}}
+{{if can $ "operator"}}{{template "history" .D.History}}{{end}}
+{{end}}
